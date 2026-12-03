@@ -1,0 +1,41 @@
+@model IReadOnlyList<Web_Server_Application_Final_Project.Models.GameEntry>
+
+@{
+    ViewData["Title"] = "Game Library";
+}
+
+<h1 class="display-5 mb-3">Game Library</h1>
+<p class="mb-4">
+    These example records are loaded from the SQL Server LocalDB database. Replace them with games from your own collection.
+</p>
+
+@if (Model.Count == 0)
+{
+    <p>No games are in the library yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Genre</th>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr>
+                        <td>@game.Title</td>
+                        <td>@game.Genre</td>
+                        <td>@game.Platform</td>
+                        <td>@game.Description</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -26,7 +26,7 @@ namespace Web_Server_Application_Final_Project.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Genres()
         {
             return View();
         }

@@ -1,7 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using Web_Server_Application_Final_Project.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<SomaDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("GamingDatabase")));
 
 var app = builder.Build();
 

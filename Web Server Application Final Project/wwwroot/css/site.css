@@ -30,48 +30,48 @@ body {
   text-align: start;
 }
 
-/* SOMA theme: dark, underwater, deep-sea station */
+/* Arcade-inspired gaming theme */
 :root {
-  --soma-bg: #050b10;
-  --soma-panel: rgba(8, 24, 32, 0.85);
-  --soma-accent: #3fd0c9;
-  --soma-warn: #e8a33d;
-  --soma-text: #b8d4d6;
+  --gaming-bg: #0b0b16;
+  --gaming-panel: rgba(22, 20, 42, 0.92);
+  --gaming-accent: #9c7bff;
+  --gaming-highlight: #44e6d2;
+  --gaming-text: #e5e2f4;
 }
 
 body {
-  background: radial-gradient(ellipse at top, #0b2a35 0%, #06141b 45%, var(--soma-bg) 100%) fixed;
-  color: var(--soma-text);
+  background: radial-gradient(ellipse at top, #25204a 0%, #111126 48%, var(--gaming-bg) 100%) fixed;
+  color: var(--gaming-text);
   font-family: "Consolas", "Lucida Console", monospace;
 }
 
 h1, h2, h3, h4, .navbar-brand {
-  color: var(--soma-accent);
+  color: var(--gaming-highlight);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  text-shadow: 0 0 8px rgba(63, 208, 201, 0.45);
+  text-shadow: 0 0 8px rgba(68, 230, 210, 0.4);
 }
 
-.soma-navbar {
-  background: rgba(3, 12, 17, 0.92);
-  border-bottom: 1px solid var(--soma-accent);
-  box-shadow: 0 0 18px rgba(63, 208, 201, 0.25);
+.gaming-navbar {
+  background: rgba(10, 9, 24, 0.96);
+  border-bottom: 1px solid var(--gaming-accent);
+  box-shadow: 0 0 18px rgba(156, 123, 255, 0.3);
 }
 
-.soma-navbar .nav-link.text-dark {
-  color: var(--soma-text) !important;
+.gaming-navbar .nav-link {
+  color: var(--gaming-text);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
-.soma-navbar .nav-link.text-dark:hover {
-  color: var(--soma-accent) !important;
-  text-shadow: 0 0 6px var(--soma-accent);
+.gaming-navbar .nav-link:hover {
+  color: var(--gaming-highlight);
+  text-shadow: 0 0 6px var(--gaming-highlight);
 }
 
-.soma-main {
-  background: var(--soma-panel);
-  border: 1px solid rgba(63, 208, 201, 0.3);
+.gaming-main {
+  background: var(--gaming-panel);
+  border: 1px solid rgba(156, 123, 255, 0.4);
   border-radius: 4px;
   padding: 1.5rem 2rem;
   margin-top: 1rem;
@@ -79,45 +79,45 @@ h1, h2, h3, h4, .navbar-brand {
 }
 
 section h2 {
-  border-left: 3px solid var(--soma-warn);
+  border-left: 3px solid var(--gaming-accent);
   padding-left: 0.6rem;
 }
 
 .table {
   --bs-table-bg: transparent;
-  --bs-table-color: var(--soma-text);
-  --bs-table-border-color: rgba(63, 208, 201, 0.3);
+  --bs-table-color: var(--gaming-text);
+  --bs-table-border-color: rgba(156, 123, 255, 0.35);
 }
 
-a { color: var(--soma-accent); }
-a:hover { color: var(--soma-warn); }
+a { color: var(--gaming-highlight); }
+a:hover { color: var(--gaming-accent); }
 
 .footer {
-  background: rgba(3, 12, 17, 0.92);
-  border-top: 1px solid var(--soma-accent) !important;
-  color: var(--soma-text) !important;
+  background: rgba(10, 9, 24, 0.96);
+  border-top: 1px solid var(--gaming-accent) !important;
+  color: var(--gaming-text) !important;
 }
 
-.soma-hero {
+.gaming-hero {
   padding: 4rem 1rem;
   text-align: center;
 }
 
-.soma-hero .tagline {
-  color: var(--soma-warn);
+.gaming-hero .tagline {
+  color: var(--gaming-accent);
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
 
-.soma-hero h1 {
+.gaming-hero h1 {
   font-size: 4rem;
-  letter-spacing: 0.6em;
-  animation: soma-flicker 5s infinite;
+  letter-spacing: 0.2em;
+  animation: gaming-glow 5s infinite;
 }
 
-@keyframes soma-flicker {
+@keyframes gaming-glow {
   0%, 92%, 100% { opacity: 1; }
-  93% { opacity: 0.4; }
+  93% { opacity: 0.65; }
   95% { opacity: 1; }
-  97% { opacity: 0.6; }
+  97% { opacity: 0.8; }
 }
