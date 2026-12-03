@@ -19,26 +19,66 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                 new GameEntry
                 {
                     Id = 1,
-                    Title = "Minecraft",
-                    Genre = "Sandbox",
-                    Platform = "PC and consoles",
-                    Description = "Example entry: build, explore, and create in a block-based world."
+                    Title = "Hades",
+                    Genre = "Action roguelike",
+                    Platform = "Not specified",
+                    Description = "An action roguelike inspired by Greek mythology."
                 },
                 new GameEntry
                 {
                     Id = 2,
-                    Title = "Stardew Valley",
-                    Genre = "Simulation and role-playing",
-                    Platform = "PC, consoles, and mobile",
-                    Description = "Example entry: grow a farm, meet characters, and explore at your own pace."
+                    Title = "Hollow Knight: Silksong",
+                    Genre = "Metroidvania / action-adventure",
+                    Platform = "Not specified",
+                    Description = "An action-adventure game set in a hand-drawn world."
                 },
                 new GameEntry
                 {
                     Id = 3,
-                    Title = "Forza Horizon 5",
-                    Genre = "Racing",
-                    Platform = "PC and Xbox",
-                    Description = "Example entry: race and explore in an open-world driving game."
+                    Title = "Minecraft",
+                    Genre = "Sandbox / survival",
+                    Platform = "Not specified",
+                    Description = "A sandbox game focused on building, exploration, and survival."
+                },
+                new GameEntry
+                {
+                    Id = 4,
+                    Title = "VALORANT",
+                    Genre = "Tactical shooter",
+                    Platform = "Not specified",
+                    Description = "A team-based tactical shooter featuring agents with unique abilities."
+                },
+                new GameEntry
+                {
+                    Id = 5,
+                    Title = "Cyberpunk 2077",
+                    Genre = "Action role-playing",
+                    Platform = "Not specified",
+                    Description = "An open-world role-playing game set in Night City."
+                },
+                new GameEntry
+                {
+                    Id = 6,
+                    Title = "Until Then",
+                    Genre = "Narrative adventure",
+                    Platform = "Not specified",
+                    Description = "A story-driven adventure following a group of high school friends."
+                },
+                new GameEntry
+                {
+                    Id = 7,
+                    Title = "Hollow Knight",
+                    Genre = "Metroidvania / action-adventure",
+                    Platform = "Not specified",
+                    Description = "An exploration-focused action-adventure set in Hallownest."
+                },
+                new GameEntry
+                {
+                    Id = 8,
+                    Title = "Rocket League",
+                    Genre = "Sports / vehicular soccer",
+                    Platform = "Not specified",
+                    Description = "A competitive sports game combining soccer and rocket-powered cars."
                 });
         });
     }

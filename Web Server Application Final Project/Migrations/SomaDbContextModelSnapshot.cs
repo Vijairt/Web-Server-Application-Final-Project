@@ -57,26 +57,66 @@ namespace Web_Server_Application_Final_Project.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Example entry: build, explore, and create in a block-based world.",
-                            Genre = "Sandbox",
-                            Platform = "PC and consoles",
-                            Title = "Minecraft"
+                            Description = "An action roguelike inspired by Greek mythology.",
+                            Genre = "Action roguelike",
+                            Platform = "Not specified",
+                            Title = "Hades"
                         },
                         new
                         {
                             Id = 2,
-                            Description = "Example entry: grow a farm, meet characters, and explore at your own pace.",
-                            Genre = "Simulation and role-playing",
-                            Platform = "PC, consoles, and mobile",
-                            Title = "Stardew Valley"
+                            Description = "An action-adventure game set in a hand-drawn world.",
+                            Genre = "Metroidvania / action-adventure",
+                            Platform = "Not specified",
+                            Title = "Hollow Knight: Silksong"
                         },
                         new
                         {
                             Id = 3,
-                            Description = "Example entry: race and explore in an open-world driving game.",
-                            Genre = "Racing",
-                            Platform = "PC and Xbox",
-                            Title = "Forza Horizon 5"
+                            Description = "A sandbox game focused on building, exploration, and survival.",
+                            Genre = "Sandbox / survival",
+                            Platform = "Not specified",
+                            Title = "Minecraft"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "A team-based tactical shooter featuring agents with unique abilities.",
+                            Genre = "Tactical shooter",
+                            Platform = "Not specified",
+                            Title = "VALORANT"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "An open-world role-playing game set in Night City.",
+                            Genre = "Action role-playing",
+                            Platform = "Not specified",
+                            Title = "Cyberpunk 2077"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "A story-driven adventure following a group of high school friends.",
+                            Genre = "Narrative adventure",
+                            Platform = "Not specified",
+                            Title = "Until Then"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Description = "An exploration-focused action-adventure set in Hallownest.",
+                            Genre = "Metroidvania / action-adventure",
+                            Platform = "Not specified",
+                            Title = "Hollow Knight"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "A competitive sports game combining soccer and rocket-powered cars.",
+                            Genre = "Sports / vehicular soccer",
+                            Platform = "Not specified",
+                            Title = "Rocket League"
                         });
                 });
 #pragma warning restore 612, 618
