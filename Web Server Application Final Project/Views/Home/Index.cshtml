@@ -10,9 +10,9 @@
         <h1>My gaming world</h1>
         <p class="hero-lead">Welcome to my corner of the gaming world.</p>
         <p class="hero-description">
-            This site shares the games I love, why I play, and the experiences that keep me coming back.
+            This site is a place to share the games I love, the reasons I play, and the experiences that keep me coming back.
+            Whether you're a longtime gamer or just curious about the hobby, I hope you find something here that sparks your interest.
         </p>
-        <p>From exploring an open world to finding the right strategy in a close match, every game offers a different way to learn, create, and have fun.</p>
         <div class="hero-actions">
             <a class="btn btn-primary" asp-controller="Hobby" asp-action="Index">Explore my games</a>
             <a class="btn btn-secondary" asp-controller="Home" asp-action="AboutMe">About me</a>
@@ -50,8 +50,10 @@
 <section class="mt-4">
     <h2>Explore the site</h2>
     <p>
-        Gaming is a big part of my free time, from quiet, story-driven adventures to fast competitive matches.
-        Browse the pages to learn about gaming, explore the genres I enjoy, and see my game library.
+        Gaming is a big part of my free time, and I enjoy everything from quiet, story-driven adventures to fast competitive matches.
+        On the pages ahead, you can read about gaming in general, learn a little about me, explore the genres I enjoy, and browse my game library.
     </p>
+    <p>I'm currently playing @Model.CurrentGame?.Title, which I'm enjoying for its open world and unique game mechanics. My featured game this month is @Model.FeaturedGame?.Title, a metroidvania that stands out for its story, art style, and music.</p>
+    <p>I update this page whenever something new catches my attention, so check back often.</p>
 </section>
 </div>
