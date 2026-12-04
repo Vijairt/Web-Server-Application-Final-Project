@@ -29,13 +29,33 @@ namespace Web_Server_Application_Final_Project.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Description")
+                    b.Property<int>("GenreId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsFeatured")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Platform")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasDefaultValue("Not specified");
+
+                    b.Property<int?>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Review")
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<int>("GenreId")
-                        .HasColumnType("int");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("Played");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -46,64 +66,110 @@ namespace Web_Server_Application_Final_Project.Migrations
 
                     b.HasIndex("GenreId");
 
-                    b.ToTable("Games");
+                    b.HasIndex("IsFeatured")
+                        .IsUnique()
+                        .HasFilter("[IsFeatured] = 1");
+
+                    b.HasIndex("Title")
+                        .IsUnique();
+
+                    b.ToTable("Games", t =>
+                        {
+                            t.HasCheckConstraint("CK_Games_Rating", "[Rating] IS NULL OR ([Rating] >= 1 AND [Rating] <= 5)");
+                        });
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Description = "An action roguelike inspired by Greek mythology.",
                             GenreId = 1,
+                            IsFeatured = false,
+                            Platform = "PC",
+                            Rating = 5,
+                            Review = "Every run adds to the story, so even losing feels like progress.",
+                            Status = "Completed",
                             Title = "Hades"
                         },
                         new
                         {
                             Id = 2,
-                            Description = "An action-adventure game set in a hand-drawn world.",
                             GenreId = 2,
+                            IsFeatured = true,
+                            Platform = "PC",
+                            Rating = 5,
+                            Review = "Beautiful, demanding, and full of secrets, with memorable art and music.",
+                            Status = "Played",
                             Title = "Hollow Knight: Silksong"
                         },
                         new
                         {
                             Id = 3,
-                            Description = "A sandbox game focused on building, exploration, and survival.",
                             GenreId = 3,
+                            IsFeatured = false,
+                            Platform = "Not specified",
+                            Review = "A creative sandbox I return to whenever I want to build something.",
+                            Status = "Played",
                             Title = "Minecraft"
                         },
                         new
                         {
                             Id = 4,
-                            Description = "A team-based tactical shooter featuring agents with unique abilities.",
                             GenreId = 4,
+                            IsFeatured = false,
+                            Platform = "PC",
+                            Review = "Teamwork and tension in each round reward communication as much as aim.",
+                            Status = "Played",
                             Title = "VALORANT"
                         },
                         new
                         {
                             Id = 5,
-                            Description = "An open-world role-playing game set in Night City.",
                             GenreId = 5,
+                            IsFeatured = false,
+                            Platform = "Not specified",
+                            Review = "An open-world story set in Night City with memorable characters and choices.",
+                            Status = "Played",
                             Title = "Cyberpunk 2077"
                         },
                         new
                         {
                             Id = 6,
-                            Description = "A story-driven adventure following a group of high school friends.",
                             GenreId = 6,
+                            IsFeatured = false,
+                            Platform = "Not specified",
+                            Review = "An emotional, narrative-focused story that stays with you after the credits.",
+                            Status = "Played",
                             Title = "Until Then"
                         },
                         new
                         {
                             Id = 7,
-                            Description = "An exploration-focused action-adventure set in Hallownest.",
                             GenreId = 2,
+                            IsFeatured = false,
+                            Platform = "Not specified",
+                            Review = "Atmospheric exploration and challenging bosses reward patience.",
+                            Status = "Played",
                             Title = "Hollow Knight"
                         },
                         new
                         {
                             Id = 8,
-                            Description = "A competitive sports game combining soccer and rocket-powered cars.",
                             GenreId = 7,
+                            IsFeatured = false,
+                            Platform = "Not specified",
+                            Review = "Quick, energetic soccer with rocket-powered cars, fun with friends.",
+                            Status = "Played",
                             Title = "Rocket League"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            GenreId = 9,
+                            IsFeatured = false,
+                            Platform = "Not specified",
+                            Review = "Its open world and flexible mechanics make every session feel different.",
+                            Status = "Currently playing",
+                            Title = "The Legend of Zelda: Breath of the Wild"
                         });
                 });
 
@@ -167,6 +233,11 @@ namespace Web_Server_Application_Final_Project.Migrations
                         {
                             Id = 8,
                             Name = "Other"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Action-adventure"
                         });
                 });
 

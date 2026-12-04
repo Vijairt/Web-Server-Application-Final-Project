@@ -10,5 +10,13 @@ public class GameEntry
 
     public Genre Genre { get; set; } = null!;
 
-    public string Description { get; set; } = string.Empty;
+    public string Platform { get; set; } = "Not specified";
+
+    public string Status { get; set; } = "Played";
+
+    public int? Rating { get; set; }
+
+    public bool IsFeatured { get; set; }
+
+    public string Review { get; set; } = string.Empty;
 }

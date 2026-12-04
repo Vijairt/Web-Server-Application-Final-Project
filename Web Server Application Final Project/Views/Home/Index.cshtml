@@ -1,4 +1,6 @@
-﻿@{
+﻿@model Web_Server_Application_Final_Project.Models.HomePageViewModel
+
+@{
     ViewData["Title"] = "My Gaming World";
 }
 
@@ -6,9 +8,10 @@
     <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span> A personal space for play</p>
         <h1>My gaming world</h1>
-        <p class="hero-lead">Stories, skill, and new worlds—one game at a time.</p>
+        <p class="hero-lead">Welcome to my corner of the gaming world.</p>
         <p class="hero-description">
-            Video games are my hobby. Here I share the games I play and what makes gaming such an enjoyable way to spend time.
+            This is a place to share the games I love, the reasons I play, and the experiences that keep me coming back.
+            Whether you're a longtime gamer or just curious about the hobby, I hope you find something that sparks your interest.
         </p>
         <div class="hero-actions">
             <a class="btn btn-primary" asp-controller="Hobby" asp-action="Index">Explore my games</a>
@@ -20,4 +23,35 @@
             <span>Worlds to explore</span>
         </div>
     </div>
+
+<div class="row g-4 mt-2">
+    @if (Model.CurrentGame is not null)
+    {
+        <div class="col-lg-6">
+            <section class="h-100">
+                <p class="eyebrow">Currently playing</p>
+                <h2>@Model.CurrentGame.Title</h2>
+                <p>@Model.CurrentGame.Review</p>
+            </section>
+        </div>
+    }
+    @if (Model.FeaturedGame is not null)
+    {
+        <div class="col-lg-6">
+            <section class="h-100">
+                <p class="eyebrow">Featured this month</p>
+                <h2>@Model.FeaturedGame.Title</h2>
+                <p>@Model.FeaturedGame.Review</p>
+            </section>
+        </div>
+    }
+</div>
+
+<section class="mt-4">
+    <h2>Explore the site</h2>
+    <p>
+        Gaming is a big part of my free time, from quiet, story-driven adventures to fast competitive matches.
+        Browse the pages to learn about gaming, explore the genres I enjoy, and see my game library.
+    </p>
+</section>
 </div>

@@ -24,10 +24,11 @@ Open the static website at <https://vijairt.github.io/Web-Server-Application-Fin
 - Until Then
 - Hollow Knight
 - Rocket League
+- The Legend of Zelda: Breath of the Wild
 
 ## Full ASP.NET MVC Application
 
-The .NET 10 application uses Entity Framework Core and SQL Server LocalDB. Its database-backed game library is available when the application is run locally.
+The .NET 10 application uses Entity Framework Core and SQL Server LocalDB. Its database-backed game library tracks genre, platform, status, optional 1–5 star rating, and review. Hades is completed and rated five stars; Silksong is featured this month and rated five stars; Breath of the Wild is currently being played.
 
 ### Run Locally
 

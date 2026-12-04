@@ -6,8 +6,16 @@
 
 <h1 class="display-5 mb-3">Game Library</h1>
 <p class="mb-4">
-    This list includes games I play. Genres are stored once and linked to each game in the database.
+    My library tracks each game's genre, platform, play status, rating, and short review. Genres are stored once and linked to games.
 </p>
+
+<div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter games by status">
+    <button class="btn btn-primary" type="button" data-game-filter="all" aria-pressed="true">All</button>
+    <button class="btn btn-secondary" type="button" data-game-filter="currently-playing" aria-pressed="false">Currently playing</button>
+    <button class="btn btn-secondary" type="button" data-game-filter="played" aria-pressed="false">Played</button>
+    <button class="btn btn-secondary" type="button" data-game-filter="completed" aria-pressed="false">Completed</button>
+    <button class="btn btn-secondary" type="button" data-game-filter="backlog" aria-pressed="false">Backlog</button>
+</div>
 
 @if (Model.Count == 0)
 {
@@ -21,19 +29,73 @@ else
                 <tr>
                     <th scope="col">Title</th>
                     <th scope="col">Genre</th>
-                    <th scope="col">Description</th>
+                    <th scope="col">Platform</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Rating</th>
+                    <th scope="col">Review</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var game in Model)
                 {
-                    <tr>
-                        <td>@game.Title</td>
+                    <tr data-game-row data-status="@game.Status.ToLowerInvariant().Replace(' ', '-')">
+                        <td>
+                            @game.Title
+                            @if (game.IsFeatured)
+                            {
+                                <span class="badge text-bg-success ms-2">Featured</span>
+                            }
+                        </td>
                         <td>@game.Genre.Name</td>
-                        <td>@game.Description</td>
+                        <td>@game.Platform</td>
+                        <td>@game.Status</td>
+                        <td>
+                            @if (game.Rating is int rating)
+                            {
+                                <span aria-label="@rating out of 5 stars">@(new string('★', rating))</span>
+                                <span class="visually-hidden">@rating out of 5 stars</span>
+                            }
+                            else
+                            {
+                                <span>Not rated</span>
+                            }
+                        </td>
+                        <td>@game.Review</td>
                     </tr>
                 }
+                <tr data-no-games-match hidden>
+                    <td colspan="6">No games match this status.</td>
+                </tr>
             </tbody>
         </table>
     </div>
+}
+
+@section Scripts {
+    <script>
+        const filterButtons = document.querySelectorAll("[data-game-filter]");
+        const gameRows = document.querySelectorAll("[data-game-row]");
+        const emptyRow = document.querySelector("[data-no-games-match]");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const filter = button.dataset.gameFilter;
+                let visibleCount = 0;
+
+                gameRows.forEach(row => {
+                    const matches = filter === "all" || row.dataset.status === filter;
+                    row.hidden = !matches;
+                    visibleCount += matches ? 1 : 0;
+                });
+
+                emptyRow.hidden = visibleCount > 0;
+                filterButtons.forEach(otherButton => {
+                    const isActive = otherButton === button;
+                    otherButton.setAttribute("aria-pressed", isActive);
+                    otherButton.classList.toggle("btn-primary", isActive);
+                    otherButton.classList.toggle("btn-secondary", !isActive);
+                });
+            });
+        });
+    </script>
 }

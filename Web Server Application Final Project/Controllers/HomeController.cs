@@ -1,14 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using Web_Server_Application_Final_Project.Data;
 using Web_Server_Application_Final_Project.Models;
 
 namespace Web_Server_Application_Final_Project.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(SomaDbContext dbContext) : Controller
     {
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var games = await dbContext.Games
+                .AsNoTracking()
+                .Include(game => game.Genre)
+                .ToListAsync();
+
+            return View(new HomePageViewModel
+            {
+                CurrentGame = games.SingleOrDefault(game => game.Status == "Currently playing"),
+                FeaturedGame = games.SingleOrDefault(game => game.IsFeatured)
+            });
         }
 
         public IActionResult AboutGame()

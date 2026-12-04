@@ -13,24 +13,57 @@
         <div class="nav-links"><a href="index.html">Home</a><a href="about-gaming.html">About gaming</a><a href="about-me.html">About me</a><a href="why-gaming.html">Why I play</a><a href="genres.html">Genres</a><a href="experiences.html">Experiences</a><a class="active" href="library.html" aria-current="page">Game library</a></div>
     </nav></header>
     <main class="site-shell">
-        <section class="page-hero"><p class="eyebrow">My current collection</p><h1>Game library</h1><p>These are the games I play, grouped by their primary genre.</p></section>
+        <section class="page-hero"><p class="eyebrow">My current collection</p><h1>Game library</h1><p>Browse my games by genre, platform, play status, rating, and review.</p></section>
         <p class="note">This GitHub Pages version is a static snapshot. The full ASP.NET MVC project uses Entity Framework Core and SQL Server LocalDB when run locally.</p>
+        <div class="filter-buttons" role="group" aria-label="Filter games by status">
+            <button class="button button-primary" type="button" data-game-filter="all" aria-pressed="true">All</button>
+            <button class="button button-secondary" type="button" data-game-filter="currently-playing" aria-pressed="false">Currently playing</button>
+            <button class="button button-secondary" type="button" data-game-filter="played" aria-pressed="false">Played</button>
+            <button class="button button-secondary" type="button" data-game-filter="completed" aria-pressed="false">Completed</button>
+            <button class="button button-secondary" type="button" data-game-filter="backlog" aria-pressed="false">Backlog</button>
+        </div>
         <div class="game-table-wrap">
             <table class="game-table">
-                <thead><tr><th scope="col">Game</th><th scope="col">Genre</th><th scope="col">About</th></tr></thead>
+                <thead><tr><th scope="col">Game</th><th scope="col">Genre</th><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Rating</th><th scope="col">Review</th></tr></thead>
                 <tbody>
-                    <tr><td>Hades</td><td>Action roguelike</td><td>An action roguelike inspired by Greek mythology.</td></tr>
-                    <tr><td>Hollow Knight: Silksong</td><td>Metroidvania</td><td>An action-adventure set in a hand-drawn world.</td></tr>
-                    <tr><td>Minecraft</td><td>Sandbox</td><td>Build, explore, and create in an open-ended world.</td></tr>
-                    <tr><td>VALORANT</td><td>Tactical shooter</td><td>A team-based tactical shooter featuring agents with unique abilities.</td></tr>
-                    <tr><td>Cyberpunk 2077</td><td>Action RPG</td><td>An open-world role-playing game set in Night City.</td></tr>
-                    <tr><td>Until Then</td><td>Narrative adventure</td><td>A story-driven adventure following a group of high school friends.</td></tr>
-                    <tr><td>Hollow Knight</td><td>Metroidvania</td><td>An exploration-focused action-adventure set in Hallownest.</td></tr>
-                    <tr><td>Rocket League</td><td>Sports</td><td>A competitive sports game combining soccer and rocket-powered cars.</td></tr>
+                    <tr data-game-row data-status="completed"><td>Hades</td><td>Action roguelike</td><td>PC</td><td>Completed</td><td aria-label="5 out of 5 stars">★★★★★</td><td>Every run adds to the story, so even losing feels like progress.</td></tr>
+                    <tr data-game-row data-status="played"><td>Hollow Knight: Silksong <span class="badge">Featured</span></td><td>Metroidvania</td><td>PC</td><td>Played</td><td aria-label="5 out of 5 stars">★★★★★</td><td>Beautiful, demanding, and full of secrets, with memorable art and music.</td></tr>
+                    <tr data-game-row data-status="played"><td>Minecraft</td><td>Sandbox</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>A creative sandbox I return to whenever I want to build something.</td></tr>
+                    <tr data-game-row data-status="played"><td>VALORANT</td><td>Tactical shooter</td><td>PC</td><td>Played</td><td>Not rated</td><td>Teamwork and tension in each round reward communication as much as aim.</td></tr>
+                    <tr data-game-row data-status="played"><td>Cyberpunk 2077</td><td>Action RPG</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>An open-world story set in Night City with memorable characters and choices.</td></tr>
+                    <tr data-game-row data-status="played"><td>Until Then</td><td>Narrative adventure</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>An emotional, narrative-focused story that stays with you after the credits.</td></tr>
+                    <tr data-game-row data-status="played"><td>Hollow Knight</td><td>Metroidvania</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>Atmospheric exploration and challenging bosses reward patience.</td></tr>
+                    <tr data-game-row data-status="played"><td>Rocket League</td><td>Sports</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>Quick, energetic soccer with rocket-powered cars, fun with friends.</td></tr>
+                    <tr data-game-row data-status="currently-playing"><td>The Legend of Zelda: Breath of the Wild</td><td>Action-adventure</td><td>Not specified</td><td>Currently playing</td><td>Not rated</td><td>Its open world and flexible mechanics make every session feel different.</td></tr>
+                    <tr data-no-games-match hidden><td colspan="6">No games match this status.</td></tr>
                 </tbody>
             </table>
         </div>
     </main>
     <footer class="site-footer"><div class="site-shell footer-inner"><span>© 2026 My Gaming World</span><span>Made for the love of gaming</span></div></footer>
+    <script>
+        const filterButtons = document.querySelectorAll("[data-game-filter]");
+        const gameRows = document.querySelectorAll("[data-game-row]");
+        const emptyRow = document.querySelector("[data-no-games-match]");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const filter = button.dataset.gameFilter;
+                let visibleCount = 0;
+                gameRows.forEach(row => {
+                    const matches = filter === "all" || row.dataset.status === filter;
+                    row.hidden = !matches;
+                    visibleCount += matches ? 1 : 0;
+                });
+                emptyRow.hidden = visibleCount > 0;
+                filterButtons.forEach(otherButton => {
+                    const active = otherButton === button;
+                    otherButton.setAttribute("aria-pressed", active);
+                    otherButton.classList.toggle("button-primary", active);
+                    otherButton.classList.toggle("button-secondary", !active);
+                });
+            });
+        });
+    </script>
 </body>
 </html>
