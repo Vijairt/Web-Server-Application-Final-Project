@@ -68,6 +68,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Id = 3,
                     Title = "Minecraft",
                     GenreId = 3,
+                    Rating = 4,
                     Status = "Played",
                     Review = "A creative sandbox I return to whenever I want to build something."
                 },
@@ -77,6 +78,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Title = "VALORANT",
                     GenreId = 4,
                     Platform = "PC",
+                    Rating = 2,
                     Status = "Played",
                     Review = "Teamwork and tension in each round reward communication as much as aim."
                 },
@@ -85,6 +87,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Id = 5,
                     Title = "Cyberpunk 2077",
                     GenreId = 5,
+                    Rating = 4,
                     Status = "Played",
                     Review = "An open-world story set in Night City with memorable characters and choices."
                 },
@@ -93,6 +96,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Id = 6,
                     Title = "Until Then",
                     GenreId = 6,
+                    Rating = 4,
                     Status = "Played",
                     Review = "An emotional, narrative-focused story that stays with you after the credits."
                 },
@@ -101,6 +105,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Id = 7,
                     Title = "Hollow Knight",
                     GenreId = 2,
+                    Rating = 4,
                     Status = "Played",
                     Review = "Atmospheric exploration and challenging bosses reward patience."
                 },
@@ -109,6 +114,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Id = 8,
                     Title = "Rocket League",
                     GenreId = 7,
+                    Rating = 3,
                     Status = "Played",
                     Review = "Quick, energetic soccer with rocket-powered cars, fun with friends."
                 },
@@ -117,6 +123,7 @@ public class SomaDbContext(DbContextOptions<SomaDbContext> options) : DbContext(
                     Id = 9,
                     Title = "The Legend of Zelda: Breath of the Wild",
                     GenreId = 9,
+                    Rating = 4,
                     Status = "Currently playing",
                     Review = "Its open world and flexible mechanics make every session feel different."
                 });

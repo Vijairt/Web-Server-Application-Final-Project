@@ -15,6 +15,7 @@
     <main class="site-shell">
         <section class="page-hero"><p class="eyebrow">My current collection</p><h1>Game library</h1><p>Browse my games by genre, platform, play status, rating, and review.</p></section>
         <p class="note">This GitHub Pages version is a static snapshot. The full ASP.NET MVC project uses Entity Framework Core and SQL Server LocalDB when run locally.</p>
+        <p>Use the status filters to focus on what's in progress, what I've played, or what I've completed; ratings are out of five stars.</p>
         <div class="filter-buttons" role="group" aria-label="Filter games by status">
             <button class="button button-primary" type="button" data-game-filter="all" aria-pressed="true">All</button>
             <button class="button button-secondary" type="button" data-game-filter="currently-playing" aria-pressed="false">Currently playing</button>
@@ -28,13 +29,13 @@
                 <tbody>
                     <tr data-game-row data-status="completed"><td>Hades</td><td>Action roguelike</td><td>PC</td><td>Completed</td><td aria-label="5 out of 5 stars">★★★★★</td><td>Every run adds to the story, so even losing feels like progress.</td></tr>
                     <tr data-game-row data-status="played"><td>Hollow Knight: Silksong <span class="badge">Featured</span></td><td>Metroidvania</td><td>PC</td><td>Played</td><td aria-label="5 out of 5 stars">★★★★★</td><td>Beautiful, demanding, and full of secrets, with memorable art and music.</td></tr>
-                    <tr data-game-row data-status="played"><td>Minecraft</td><td>Sandbox</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>A creative sandbox I return to whenever I want to build something.</td></tr>
-                    <tr data-game-row data-status="played"><td>VALORANT</td><td>Tactical shooter</td><td>PC</td><td>Played</td><td>Not rated</td><td>Teamwork and tension in each round reward communication as much as aim.</td></tr>
-                    <tr data-game-row data-status="played"><td>Cyberpunk 2077</td><td>Action RPG</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>An open-world story set in Night City with memorable characters and choices.</td></tr>
-                    <tr data-game-row data-status="played"><td>Until Then</td><td>Narrative adventure</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>An emotional, narrative-focused story that stays with you after the credits.</td></tr>
-                    <tr data-game-row data-status="played"><td>Hollow Knight</td><td>Metroidvania</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>Atmospheric exploration and challenging bosses reward patience.</td></tr>
-                    <tr data-game-row data-status="played"><td>Rocket League</td><td>Sports</td><td>Not specified</td><td>Played</td><td>Not rated</td><td>Quick, energetic soccer with rocket-powered cars, fun with friends.</td></tr>
-                    <tr data-game-row data-status="currently-playing"><td>The Legend of Zelda: Breath of the Wild</td><td>Action-adventure</td><td>Not specified</td><td>Currently playing</td><td>Not rated</td><td>Its open world and flexible mechanics make every session feel different.</td></tr>
+                    <tr data-game-row data-status="played"><td>Minecraft</td><td>Sandbox</td><td>Not specified</td><td>Played</td><td aria-label="4 out of 5 stars">★★★★</td><td>A creative sandbox I return to whenever I want to build something.</td></tr>
+                    <tr data-game-row data-status="played"><td>VALORANT</td><td>Tactical shooter</td><td>PC</td><td>Played</td><td aria-label="2 out of 5 stars">★★</td><td>Teamwork and tension in each round reward communication as much as aim.</td></tr>
+                    <tr data-game-row data-status="played"><td>Cyberpunk 2077</td><td>Action RPG</td><td>Not specified</td><td>Played</td><td aria-label="4 out of 5 stars">★★★★</td><td>An open-world story set in Night City with memorable characters and choices.</td></tr>
+                    <tr data-game-row data-status="played"><td>Until Then</td><td>Narrative adventure</td><td>Not specified</td><td>Played</td><td aria-label="4 out of 5 stars">★★★★</td><td>An emotional, narrative-focused story that stays with you after the credits.</td></tr>
+                    <tr data-game-row data-status="played"><td>Hollow Knight</td><td>Metroidvania</td><td>Not specified</td><td>Played</td><td aria-label="4 out of 5 stars">★★★★</td><td>Atmospheric exploration and challenging bosses reward patience.</td></tr>
+                    <tr data-game-row data-status="played"><td>Rocket League</td><td>Sports</td><td>Not specified</td><td>Played</td><td aria-label="3 out of 5 stars">★★★</td><td>Quick, energetic soccer with rocket-powered cars, fun with friends.</td></tr>
+                    <tr data-game-row data-status="currently-playing"><td>The Legend of Zelda: Breath of the Wild</td><td>Action-adventure</td><td>Not specified</td><td>Currently playing</td><td aria-label="4 out of 5 stars">★★★★</td><td>Its open world and flexible mechanics make every session feel different.</td></tr>
                     <tr data-no-games-match hidden><td colspan="6">No games match this status.</td></tr>
                 </tbody>
             </table>

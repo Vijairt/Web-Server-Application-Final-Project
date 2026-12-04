@@ -10,9 +10,9 @@
         <h1>My gaming world</h1>
         <p class="hero-lead">Welcome to my corner of the gaming world.</p>
         <p class="hero-description">
-            This is a place to share the games I love, the reasons I play, and the experiences that keep me coming back.
-            Whether you're a longtime gamer or just curious about the hobby, I hope you find something that sparks your interest.
+            This site shares the games I love, why I play, and the experiences that keep me coming back.
         </p>
+        <p>From exploring an open world to finding the right strategy in a close match, every game offers a different way to learn, create, and have fun.</p>
         <div class="hero-actions">
             <a class="btn btn-primary" asp-controller="Hobby" asp-action="Index">Explore my games</a>
             <a class="btn btn-secondary" asp-controller="Home" asp-action="AboutMe">About me</a>
@@ -31,7 +31,7 @@
             <section class="h-100">
                 <p class="eyebrow">Currently playing</p>
                 <h2>@Model.CurrentGame.Title</h2>
-                <p>@Model.CurrentGame.Review</p>
+                <p>I'm enjoying its open world and unique game mechanics.</p>
             </section>
         </div>
     }
@@ -41,7 +41,7 @@
             <section class="h-100">
                 <p class="eyebrow">Featured this month</p>
                 <h2>@Model.FeaturedGame.Title</h2>
-                <p>@Model.FeaturedGame.Review</p>
+                <p>A metroidvania with a standout story, art style, and music.</p>
             </section>
         </div>
     }

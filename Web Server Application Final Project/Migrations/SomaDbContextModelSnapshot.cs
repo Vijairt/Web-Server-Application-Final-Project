@@ -107,6 +107,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 3,
                             IsFeatured = false,
                             Platform = "Not specified",
+                            Rating = 4,
                             Review = "A creative sandbox I return to whenever I want to build something.",
                             Status = "Played",
                             Title = "Minecraft"
@@ -117,6 +118,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 4,
                             IsFeatured = false,
                             Platform = "PC",
+                            Rating = 2,
                             Review = "Teamwork and tension in each round reward communication as much as aim.",
                             Status = "Played",
                             Title = "VALORANT"
@@ -127,6 +129,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 5,
                             IsFeatured = false,
                             Platform = "Not specified",
+                            Rating = 4,
                             Review = "An open-world story set in Night City with memorable characters and choices.",
                             Status = "Played",
                             Title = "Cyberpunk 2077"
@@ -137,6 +140,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 6,
                             IsFeatured = false,
                             Platform = "Not specified",
+                            Rating = 4,
                             Review = "An emotional, narrative-focused story that stays with you after the credits.",
                             Status = "Played",
                             Title = "Until Then"
@@ -147,6 +151,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 2,
                             IsFeatured = false,
                             Platform = "Not specified",
+                            Rating = 4,
                             Review = "Atmospheric exploration and challenging bosses reward patience.",
                             Status = "Played",
                             Title = "Hollow Knight"
@@ -157,6 +162,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 7,
                             IsFeatured = false,
                             Platform = "Not specified",
+                            Rating = 3,
                             Review = "Quick, energetic soccer with rocket-powered cars, fun with friends.",
                             Status = "Played",
                             Title = "Rocket League"
@@ -167,6 +173,7 @@ namespace Web_Server_Application_Final_Project.Migrations
                             GenreId = 9,
                             IsFeatured = false,
                             Platform = "Not specified",
+                            Rating = 4,
                             Review = "Its open world and flexible mechanics make every session feel different.",
                             Status = "Currently playing",
                             Title = "The Legend of Zelda: Breath of the Wild"
