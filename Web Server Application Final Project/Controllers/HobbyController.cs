@@ -10,6 +10,7 @@ public class HobbyController(SomaDbContext dbContext) : Controller
     {
         var games = await dbContext.Games
             .AsNoTracking()
+            .Include(game => game.Genre)
             .OrderBy(game => game.Title)
             .ToListAsync();
 

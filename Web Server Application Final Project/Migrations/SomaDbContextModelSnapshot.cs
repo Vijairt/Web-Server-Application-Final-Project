@@ -34,15 +34,8 @@ namespace Web_Server_Application_Final_Project.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<string>("Genre")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("Platform")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Property<int>("GenreId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -51,6 +44,8 @@ namespace Web_Server_Application_Final_Project.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("GenreId");
+
                     b.ToTable("Games");
 
                     b.HasData(
@@ -58,66 +53,137 @@ namespace Web_Server_Application_Final_Project.Migrations
                         {
                             Id = 1,
                             Description = "An action roguelike inspired by Greek mythology.",
-                            Genre = "Action roguelike",
-                            Platform = "Not specified",
+                            GenreId = 1,
                             Title = "Hades"
                         },
                         new
                         {
                             Id = 2,
                             Description = "An action-adventure game set in a hand-drawn world.",
-                            Genre = "Metroidvania / action-adventure",
-                            Platform = "Not specified",
+                            GenreId = 2,
                             Title = "Hollow Knight: Silksong"
                         },
                         new
                         {
                             Id = 3,
                             Description = "A sandbox game focused on building, exploration, and survival.",
-                            Genre = "Sandbox / survival",
-                            Platform = "Not specified",
+                            GenreId = 3,
                             Title = "Minecraft"
                         },
                         new
                         {
                             Id = 4,
                             Description = "A team-based tactical shooter featuring agents with unique abilities.",
-                            Genre = "Tactical shooter",
-                            Platform = "Not specified",
+                            GenreId = 4,
                             Title = "VALORANT"
                         },
                         new
                         {
                             Id = 5,
                             Description = "An open-world role-playing game set in Night City.",
-                            Genre = "Action role-playing",
-                            Platform = "Not specified",
+                            GenreId = 5,
                             Title = "Cyberpunk 2077"
                         },
                         new
                         {
                             Id = 6,
                             Description = "A story-driven adventure following a group of high school friends.",
-                            Genre = "Narrative adventure",
-                            Platform = "Not specified",
+                            GenreId = 6,
                             Title = "Until Then"
                         },
                         new
                         {
                             Id = 7,
                             Description = "An exploration-focused action-adventure set in Hallownest.",
-                            Genre = "Metroidvania / action-adventure",
-                            Platform = "Not specified",
+                            GenreId = 2,
                             Title = "Hollow Knight"
                         },
                         new
                         {
                             Id = 8,
                             Description = "A competitive sports game combining soccer and rocket-powered cars.",
-                            Genre = "Sports / vehicular soccer",
-                            Platform = "Not specified",
+                            GenreId = 7,
                             Title = "Rocket League"
                         });
+                });
+
+            modelBuilder.Entity("Web_Server_Application_Final_Project.Models.Genre", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Genres");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Action roguelike"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Metroidvania"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Sandbox"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Tactical shooter"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Action RPG"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Narrative adventure"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Sports"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Other"
+                        });
+                });
+
+            modelBuilder.Entity("Web_Server_Application_Final_Project.Models.GameEntry", b =>
+                {
+                    b.HasOne("Web_Server_Application_Final_Project.Models.Genre", "Genre")
+                        .WithMany("Games")
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Genre");
+                });
+
+            modelBuilder.Entity("Web_Server_Application_Final_Project.Models.Genre", b =>
+                {
+                    b.Navigation("Games");
                 });
 #pragma warning restore 612, 618
         }

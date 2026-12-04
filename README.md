@@ -17,6 +17,7 @@ An ASP.NET Core MVC website built with .NET 10 about my hobby of playing video g
 
 - Home (`/`)
 - About Gaming (`/Home/AboutGame`)
+- About Me (`/Home/AboutMe`)
 - Why I Enjoy Gaming (`/Home/WhyDifferent`)
 - Video Game Genres (`/Home/Genres`)
 - Gaming Experiences (`/Home/PlayerReactions`)

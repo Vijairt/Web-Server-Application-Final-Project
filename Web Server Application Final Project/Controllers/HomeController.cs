@@ -16,6 +16,11 @@ namespace Web_Server_Application_Final_Project.Controllers
             return View();
         }
 
+        public IActionResult AboutMe()
+        {
+            return View();
+        }
+
         public IActionResult WhyDifferent()
         {
             return View();
