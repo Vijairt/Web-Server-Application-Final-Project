@@ -1,6 +1,18 @@
 # My Gaming World
 
-An ASP.NET Core MVC website built with .NET 10 about my hobby of playing video games. It explores different ways to enjoy gaming and includes a database-backed list of games I play.
+This repository contains a gaming website in two forms: a static demo hosted on GitHub Pages and the full ASP.NET Core MVC application with a LocalDB-backed game library.
+
+## GitHub Pages Demo
+
+Open the static website at <https://vijairt.github.io/Web-Server-Application-Final-Project/>. Its pages are plain HTML and CSS so GitHub Pages can serve them. The Game Library on Pages is a static snapshot; GitHub Pages cannot run the MVC application or connect to LocalDB.
+
+- [Home](index.html)
+- [About gaming](about-gaming.html)
+- [About me](about-me.html)
+- [Why I play](why-gaming.html)
+- [Genres](genres.html)
+- [Gaming experiences](experiences.html)
+- [Game library](library.html)
 
 ## Games I Play
 
@@ -13,29 +25,17 @@ An ASP.NET Core MVC website built with .NET 10 about my hobby of playing video g
 - Hollow Knight
 - Rocket League
 
-## Pages
+## Full ASP.NET MVC Application
 
-- Home (`/`)
-- About Gaming (`/Home/AboutGame`)
-- About Me (`/Home/AboutMe`)
-- Why I Enjoy Gaming (`/Home/WhyDifferent`)
-- Video Game Genres (`/Home/Genres`)
-- Gaming Experiences (`/Home/PlayerReactions`)
-- Game Library (`/Hobby`)
+The .NET 10 application uses Entity Framework Core and SQL Server LocalDB. Its database-backed game library is available when the application is run locally.
 
-## Tech
-
-- ASP.NET Core MVC, .NET 10
-- Entity Framework Core with SQL Server LocalDB
-- Bootstrap and jQuery (in `wwwroot/lib`)
-
-## Run Locally
+### Run Locally
 
 Restore packages and create/update the LocalDB database:
 
 ```powershell
 dotnet restore "Web Server Application Final Project\Web Server Application Final Project.csproj"
-dotnet ef database update --project "Web Server Application Final Project\Web Server Application Final Project.csproj"
+dotnet ef database update --project "Web Server Application Final Project\Web Server Application Final Project.csproj" --startup-project "Web Server Application Final Project\Web Server Application Final Project.csproj"
 ```
 
 Start the website:
