@@ -3,13 +3,21 @@
 }
 
 <div class="gaming-hero">
-    <p class="tagline">PLAYER ONE &bull; PRESS START</p>
-    <h1>MY GAMING WORLD</h1>
-    <p class="lead">A place to celebrate the hobby of playing video games.</p>
-    <p>
-        Games bring together stories, challenges, exploration, creativity, and time spent playing with others.
-        This site explores what makes gaming an enjoyable hobby and keeps a sample game library.
-    </p>
-    <a class="btn btn-outline-info me-2" asp-controller="Home" asp-action="AboutGame">About gaming</a>
-    <a class="btn btn-outline-warning" asp-controller="Hobby" asp-action="Index">Browse the game library</a>
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A personal space for play</p>
+        <h1>My gaming world</h1>
+        <p class="hero-lead">Stories, skill, and new worlds—one game at a time.</p>
+        <p class="hero-description">
+            Video games are my hobby. Here I share the games I play and what makes gaming such an enjoyable way to spend time.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" asp-controller="Hobby" asp-action="Index">Explore my games</a>
+            <a class="btn btn-secondary" asp-controller="Home" asp-action="AboutMe">About me</a>
+        </div>
+        <div class="hero-highlights" aria-label="What I enjoy about games">
+            <span>Immersive stories</span>
+            <span>New challenges</span>
+            <span>Worlds to explore</span>
+        </div>
+    </div>
 </div>

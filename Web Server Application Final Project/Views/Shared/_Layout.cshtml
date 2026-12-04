@@ -9,17 +9,20 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Web_Server_Application_Final_Project.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark gaming-navbar mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">My Gaming World</a>
+<body class="gaming-site">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-xl navbar-dark gaming-navbar">
+            <div class="container-xxl px-4">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark" aria-hidden="true">G</span>
+                    <span>My Gaming World</span>
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between" id="navbarSupportedContent">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto align-items-xl-center">
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
@@ -30,7 +33,7 @@
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="AboutMe">About Me</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="WhyDifferent">Why I Enjoy It</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="WhyDifferent">Why I Play</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Genres">Genres</a>
@@ -46,15 +49,16 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3 gaming-main">
+    <div class="container-xxl site-content px-4">
+        <main role="main" class="gaming-main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - My Gaming World
+    <footer class="site-footer">
+        <div class="container-xxl px-4 footer-content">
+            <span>&copy; 2026 My Gaming World</span>
+            <span>Made for the love of gaming</span>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
